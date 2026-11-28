@@ -1,0 +1,386 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* 
+  ⚡ CampusPLAY — Global Cool Blue Soft Neumorphic Design System
+  Designed for Viewport-First UX, high density, and clean university athletic aesthetics.
+*/
+
+:root {
+  /* Brand Cool Blue Palette */
+  --background: #F4F8FC;
+  --surface: #FFFFFF;
+  --surface-soft: #F0F6FC;
+
+  /* Surface Hierarchy (Global Background System) */
+  --surface-level-a: #F4F8FC; /* Global textured canvas */
+  --surface-level-b: #FFFFFF; /* Main content cards & panels */
+  --surface-level-c: #F8FAFD; /* Interactive surfaces & controls */
+
+  --primary: #2563EB;
+  --primary-dark: #1D4ED8;
+  --primary-light: #DBEAFE;
+
+  --secondary: #3B82F6;
+  --cyan-accent: #06B6D4;
+
+  --navy: #0F172A;
+  --navy-soft: #334155;
+
+  --text-primary: #0F172A;
+  --text-secondary: #52657A;
+  --text-muted: #8897A8;
+
+  --border: #DCE6F0;
+  --border-soft: #E8EEF5;
+
+  /* Semantic Feedback */
+  --success: #10B981;
+  --success-bg: #DCFCE7;
+
+  --warning: #F59E0B;
+  --warning-bg: #FEF3C7;
+
+  --danger: #EF4444;
+  --danger-bg: #FEE2E2;
+
+  --info: #0EA5E9;
+  --info-bg: #E0F2FE;
+
+  /* Motion Tokens */
+  --duration-fast: 150ms;
+  --duration-normal: 220ms;
+  --duration-slow: 320ms;
+  --ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Soft Neumorphism Shadows */
+  --shadow-raised:
+    7px 7px 18px rgba(148, 163, 184, 0.20),
+    -7px -7px 18px rgba(255, 255, 255, 0.90);
+
+  --shadow-soft:
+    4px 4px 10px rgba(148, 163, 184, 0.15),
+    -4px -4px 10px rgba(255, 255, 255, 0.85);
+
+  --shadow-inset:
+    inset 3px 3px 7px rgba(148, 163, 184, 0.18),
+    inset -3px -3px 7px rgba(255, 255, 255, 0.85);
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-manrope), system-ui, sans-serif;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.025em;
+    color: var(--navy);
+  }
+  
+  h1 { 
+    font-size: clamp(2.25rem, 4.5vw, 3.5rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+  }
+  
+  h2 { 
+    font-size: clamp(1.5rem, 3vw, 2.25rem);
+    font-weight: 700;
+    letter-spacing: -0.025em;
+  }
+
+  h3 { 
+    font-size: clamp(1.125rem, 2vw, 1.375rem);
+    font-weight: 700;
+    letter-spacing: -0.015em;
+  }
+
+  h4 { 
+    font-size: 1.125rem;
+    font-weight: 600;
+  }
+  
+  p, body, label, input, textarea, select {
+    font-family: var(--font-manrope), var(--font-inter), system-ui, sans-serif;
+    line-height: 1.6;
+    color: var(--text-primary);
+  }
+
+  p {
+    color: var(--text-secondary);
+  }
+  
+  button, .btn, a {
+    font-family: var(--font-manrope), system-ui, sans-serif;
+    font-weight: 600;
+  }
+
+  /* Standard Tabular Numerals for Scan-Friendly Data & Time Slots */
+  table, .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Global Offset to prevent sticky navbar from obscuring content */
+  [id], section, article, h1, h2, h3 {
+    scroll-margin-top: 110px;
+  }
+}
+
+/* 🌿 Base Viewport Architecture */
+html, body, #__next { 
+  height: 100%; 
+}
+
+body {
+  background-color: var(--background);
+  min-height: 100vh;
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+/* 🧼 Webkit Autofill Clean Override */
+input:-webkit-autofill,
+input:-webkit-autofill:hover, 
+input:-webkit-autofill:focus, 
+input:-webkit-autofill:active {
+  -webkit-box-shadow: 0 0 0 1000px #FFFFFF inset !important;
+  -webkit-text-fill-color: #0F172A !important;
+  transition: background-color 5000s ease-in-out 0s;
+}
+
+/* 🪄 Global Neumorphic Button System */
+.btn { 
+  @apply inline-flex items-center justify-center text-sm font-semibold tracking-wide;
+  border-radius: 12px;
+  padding: 0.6rem 1.25rem;
+  min-height: 44px;
+  transition: all var(--duration-fast) var(--ease-standard);
+  @apply focus:outline-none focus:ring-2 focus:ring-[#2563EB] focus:ring-offset-2;
+  @apply disabled:opacity-50 disabled:cursor-not-allowed disabled:shadow-none;
+}
+
+.btn:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.btn-primary { 
+  background-color: var(--primary);
+  color: #FFFFFF !important;
+  border: none;
+  box-shadow: var(--shadow-soft);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background-color: var(--primary-dark);
+  color: #FFFFFF !important;
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-raised);
+}
+
+.btn-primary:active:not(:disabled) {
+  transform: translateY(0) scale(0.98);
+  box-shadow: var(--shadow-inset);
+}
+
+.btn-secondary { 
+  background: var(--surface-soft);
+  color: var(--primary-dark);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-soft);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background: var(--primary-light);
+  color: var(--primary-dark);
+  transform: translateY(-1px);
+}
+
+.btn-outline { 
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--navy);
+  box-shadow: var(--shadow-soft);
+}
+
+.btn-outline:hover:not(:disabled) {
+  background: var(--surface-soft);
+  color: var(--primary);
+}
+
+.btn-ghost { 
+  background: transparent;
+  color: var(--text-secondary);
+  border: none;
+}
+
+.btn-ghost:hover:not(:disabled) {
+  background: var(--surface-soft);
+  color: var(--primary);
+}
+
+.btn-danger {
+  background-color: var(--danger);
+  color: #FFFFFF !important;
+  border: none;
+  box-shadow: var(--shadow-soft);
+}
+
+.btn-danger:hover:not(:disabled) {
+  background-color: #DC2626;
+  transform: translateY(-1px);
+}
+
+/* 📝 Global Neumorphic Input & Select System */
+.input, .select { 
+  @apply w-full text-sm;
+  padding: 0.625rem 0.875rem;
+  min-height: 44px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  color: var(--navy);
+  box-shadow: var(--shadow-inset);
+  @apply placeholder:text-[#8897A8];
+  @apply outline-none transition-all duration-200;
+}
+
+.input-has-icon-left {
+  padding-left: 2.75rem !important;
+}
+
+.input-has-icon-right {
+  padding-right: 2.75rem !important;
+}
+
+.input-has-icon-left.input-has-icon-right {
+  padding-left: 2.75rem !important;
+  padding-right: 2.75rem !important;
+}
+
+.input:focus, .select:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+  background: var(--surface);
+}
+
+.input:disabled, .select:disabled {
+  background: var(--surface-soft);
+  color: var(--text-muted);
+  cursor: not-allowed;
+}
+
+/* 🧩 Global Neumorphic Card System */
+.card { 
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: var(--shadow-raised);
+  transition: all var(--duration-normal) var(--ease-standard);
+}
+
+.card-soft {
+  background: var(--surface-soft);
+  border: 1px solid var(--border-soft);
+  border-radius: 16px;
+  box-shadow: var(--shadow-soft);
+}
+
+.card-interactive {
+  @apply card cursor-pointer;
+}
+
+.card-interactive:hover {
+  transform: translateY(-2px);
+  border-color: var(--primary);
+  box-shadow: var(--shadow-raised);
+}
+
+.card-selected {
+  background: var(--primary-light);
+  border: 1px solid var(--primary);
+  color: var(--primary-dark);
+  box-shadow: var(--shadow-inset);
+  border-radius: 14px;
+}
+
+/* 🏷️ Badge & Tag System */
+.badge { 
+  @apply inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold;
+}
+
+.badge-blue { 
+  background: var(--primary-light); 
+  color: var(--primary-dark); 
+  border: 1px solid #BFDBFE; 
+}
+
+.badge-green { 
+  background: var(--success-bg); 
+  color: #047857; 
+  border: 1px solid #A7F3D0; 
+}
+
+.badge-yellow { 
+  background: var(--warning-bg); 
+  color: #B45309; 
+  border: 1px solid #FDE68A; 
+}
+
+.badge-red { 
+  background: var(--danger-bg); 
+  color: #B91C1C; 
+  border: 1px solid #FECACA; 
+}
+
+.badge-gray { 
+  background: var(--surface-soft); 
+  color: var(--text-secondary); 
+  border: 1px solid var(--border); 
+}
+
+/* 🧭 Navbar Container */
+.navbar-neumorphic {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  box-shadow: var(--shadow-raised);
+}
+
+/* 🎭 Modal System */
+.modal-backdrop { 
+  background: rgba(15, 23, 42, 0.50);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+.modal-content { 
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  box-shadow: var(--shadow-raised);
+}
+
+/* ⚡ Viewport & Utility Helpers */
+.scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+.scrollbar-hide::-webkit-scrollbar { display: none; }
+
+.viewport-min-page {
+  min-height: calc(100vh - 90px);
+}
+
+/* ♿ Reduced Motion Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
